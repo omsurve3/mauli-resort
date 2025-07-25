@@ -1,0 +1,115 @@
+.amenities-section {
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, #e4f8ff, #c7eaff);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.amenities-title {
+  font-size: 2.6rem;
+  color: #014f86;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.amenities-subtitle {
+  font-size: 1.2rem;
+  color: #0a2e44cc;
+  margin-bottom: 3rem;
+  font-weight: 500;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 2rem;
+  justify-content: center;
+  padding: 0 1rem;
+}
+
+.amenity-card {
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1.8rem 1rem;
+  box-shadow: 0 6px 20px rgba(0, 102, 128, 0.1);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.amenity-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: rotate(25deg);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.amenity-card:hover::after {
+  opacity: 1;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.amenity-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(0, 102, 128, 0.15);
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(100%) rotate(25deg);
+  }
+}
+
+.amenity-icon {
+  font-size: 2.2rem;
+  color: #016eaa;
+  margin-bottom: 0.7rem;
+  transition: transform 0.3s ease;
+}
+
+.amenity-card:hover .amenity-icon {
+  transform: scale(1.15);
+}
+
+.amenity-card p {
+  font-size: 1rem;
+  color: #01374a;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .amenities-grid {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .amenity-icon {
+    font-size: 1.8rem;
+  }
+
+  .amenity-card p {
+    font-size: 0.95rem;
+  }
+
+  .amenities-title {
+    font-size: 2.2rem;
+  }
+
+  .amenities-subtitle {
+    font-size: 1rem;
+  }
+}

@@ -1,7 +1,39 @@
-.App {
-  text-align: center;
+/* === Global Reset === */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden; /* Required for Locomotive Scroll */
+  scroll-behavior: smooth;
+  font-family: sans-serif;
 }
 
+/* === Hide Scrollbar for all browsers === */
+body {
+  overflow-y: scroll;
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+
+body::-webkit-scrollbar {
+  display: none;             /* Chrome/Safari */
+}
+
+/* === Locomotive Scroll Container === */
+[data-scroll-container] {
+  overflow: hidden;
+}
+
+/* === App Root === */
+.App {
+  position: relative;
+  text-align: center;
+  /* ❌ Removed height: 100vh here */
+ 
+}
+
+/* === Logo Spin (if used) === */
 .App-logo {
   height: 40vmin;
   pointer-events: none;
@@ -13,6 +45,16 @@
   }
 }
 
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* === Header Example (if needed) === */
 .App-header {
   background-color: #282c34;
   min-height: 100vh;
@@ -28,11 +70,25 @@
   color: #61dafb;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #111;
+  color: white;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.close-btn {
+  align-self: flex-start;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
 }

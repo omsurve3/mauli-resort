@@ -1,0 +1,35 @@
+.events {
+  padding: 60px 40px;
+  background-color: #fff7f0;
+  text-align: center;
+}
+
+.events-title {
+  font-size: 2.5rem;
+  color: #222;
+  margin-bottom: 40px;
+}
+
+.event-card {
+  padding: 10px;
+  outline: none;
+}
+
+.event-card img {
+  width: 90%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.event-card h3 {
+  margin-top: 15px;
+  font-size: 1.6rem;
+  color: #333;
+}
+
+.event-card p {
+  font-size: 1rem;
+  color: #666;
+}

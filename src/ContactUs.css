@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500&display=swap');
+
+.contact-us-section {
+  position: relative;
+  padding: 6rem 1rem 7rem;
+  background: linear-gradient(to bottom, #ffece3 0%, #d0f0f7 100%);
+  font-family: 'Quicksand', sans-serif;
+  text-align: center;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.contact-title {
+  font-size: 2.6rem;
+  color: #d1495b;
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-subtitle {
+  font-size: 1.2rem;
+  color: #6b4c4c;
+  margin-bottom: 3rem;
+  z-index: 2;
+  position: relative;
+}
+
+.contact-info-wrapper {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.contact-box {
+  background: #fffaf7;
+  width: 270px;
+  padding: 2rem 1.5rem;
+  border-radius: 2rem 2rem 50% 50%;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  animation: bobShip 5s ease-in-out infinite;
+  border: 1px solid #f0d1bc;
+  position: relative;
+}
+
+.contact-box::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 30px;
+  bottom: -15px;
+  left: 0;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  filter: blur(8px);
+  z-index: -1;
+}
+
+.contact-box:hover {
+  transform: scale(1.04);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.contact-box h3 {
+  font-size: 1.3rem;
+  color: #b54f4f;
+  margin-bottom: 0.5rem;
+}
+
+.contact-box p,
+.contact-box a {
+  font-size: 1rem;
+  color: #5f4c4c;
+  text-decoration: none;
+}
+
+.contact-box a:hover {
+  color: #d1495b;
+}
+
+.contact-icon {
+  font-size: 2.8rem;
+  color: #ff8b5c;
+  margin-bottom: 1rem;
+}
+
+/* Bobbing animation (ship effect) */
+@keyframes bobShip {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
+/* Wave background behind ships */
+.contact-us-section::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 300%;
+  height: 200px;
+  background: url('https://svgshare.com/i/11Xa.svg') repeat-x;
+  background-size: contain;
+  animation: waveSlide 30s linear infinite;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+@keyframes waveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-33.33%); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .contact-box {
+    width: 90%;
+  }
+}
+
+.phone-box {
+  position: relative;
+}
+
+.phone-box .tooltip-note {
+  position: absolute;
+  top: -1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #d1495b;
+  color: #fff;
+  padding: 0.35rem 0.8rem;
+  border-radius: 1rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.phone-box:hover .tooltip-note {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-6px);
+}
